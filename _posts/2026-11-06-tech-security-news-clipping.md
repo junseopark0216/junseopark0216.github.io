@@ -17,6 +17,19 @@ tags: ["보안뉴스", "클리핑", "daily"]
 
 ## 2026년 11월
 
+### 11/29
+
+- [SAT 운영사 College Board 해킹 — 사용자 이름·이메일 주소 노출, 일부 계정 비밀번호 재설정 시도 가능, 공격자가 신규 계정 생성·CSS Profile 학자금 지원 신청 시스템에 접근, 추수감사절 주말 동안 두 서비스 일시 중단돼 마감 앞둔 일부 지원자 신청 불가](https://x.com/The_Cyber_News/status/2126999272612905234)
+
+### 11/28
+
+- [미 공군 클라우드 플랫폼 Cloud One 침해 — 군사·인사·물류 민감 데이터 노출 위험, Reuters 소식통 3명이 침입 사실 전달(그중 2명은 업그레이드 작업 중 발견됐다고 밝힘), Cloud One 전반 업무 차질·백오피스 애플리케이션 이전 계획 중단·기존 애플리케이션 업데이트 차단](https://x.com/The_Cyber_News/status/2126316366118748292)
+- [Telegram, iPhone 대규모 해킹 경고 — 구버전 iOS 사용자에게 보안 알림 발송(11/27 CEO Pavel Durov 발표), 웹사이트 방문만으로 취약 기기 침해 가능, 설정에서 최신 iOS 업데이트 설치 권고, 피해 규모·대상 iOS 버전·특정 캠페인 연관성 미공개, 알림 수신이 해킹 증거는 아님](https://x.com/The_Cyber_News/status/2126540490485256537)
+
+### 11/27
+
+- [Node.js 27 알파 HTTP 보안 보호 추가·TLS 1.2 renegotiation deprecated — 27.0.0-alpha.0.2.0(11/26 릴리스): HTTP 클라이언트의 열린 연결 재사용 시 응답과 요청을 잘못 짝짓는 결함 CVE-2026-105481 수정 포함, TLS 1.2 renegotiation 비활성화 옵션 추가(TLS 1.2 제거나 기본 비활성화는 아님), HTTP/2 메모리 한도·HTTPS connection pooling 변경](https://x.com/The_Cyber_News/status/2126134380942995553)
+
 ### 11/26
 
 - [미 재무부 FinCEN 사이버 공격 확인, 시스템 일부 오프라인 전환 — 네트워크 일부에 무단 접근 확인, 조사 기간 중 예방 차원에서 일부 시스템 중단, BSA E-Filing 웹사이트는 계속 운영되지만 일부 서비스 일시 이용 불가, 자금세탁·테러자금 조달 수사에 쓰이는 금융 보고서를 수집하는 기관](https://x.com/The_Cyber_News/status/2125783535164518454)
