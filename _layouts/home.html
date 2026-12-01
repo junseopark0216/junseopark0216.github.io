@@ -50,8 +50,8 @@ body_class: is-home
     <h2 id="recent-h">Recent<span class="dot">.</span></h2>
     <a class="section-more" href="{{ '/posts/' | relative_url }}">View all {{ site.posts | size }}</a>
   </div>
-  <ul class="post-list">
-    {%- for post in site.posts limit: 6 %}
+  <ul class="post-list post-scroll">
+    {%- for post in site.posts limit: 12 %}
       {% include post-row.html post=post %}
     {%- endfor %}
   </ul>
