@@ -57,16 +57,19 @@
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 24px); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+/* 페이지 배경을 html에 두고 body는 투명 → 고정 체스 캔버스(z-index:-1)가
+   본문 뒤에 제대로 보이도록 (body 배경이 캔버스를 가리는 문제 해결) */
+html { background: var(--paper); transition: background .3s ease; }
 body {
   margin: 0;
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 17px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background .3s ease, color .3s ease;
+  transition: color .3s ease;
 }
 
 /* 배경: 떠다니는 3D 체스말 (본문 뒤, 클릭 막지 않음) */
