@@ -219,9 +219,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, .cat-link:focus-visi
 .cat-card { position: relative; display: block; }
 .cat-link {
   display: flex; align-items: center; gap: 14px;
-  padding: 13px 20px; background: color-mix(in srgb, var(--surface) 45%, transparent);
-  backdrop-filter: blur(2px);
-  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 13px 20px; background: transparent;      /* 완전 투명 → 체스말 그대로 보임 */
+  border: 1px solid transparent; border-radius: var(--radius-sm);
   transition: transform .16s cubic-bezier(.2,.8,.25,1), border-color .16s, background .16s, box-shadow .16s;
 }
 .cat-link:hover { transform: translateX(6px); border-color: var(--brass); background: var(--surface-2); box-shadow: var(--shadow); }
