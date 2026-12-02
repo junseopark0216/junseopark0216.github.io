@@ -39,24 +39,26 @@
     bishop: V([[0,0],[.55,0],[.55,.12],[.34,.2],[.26,.34],[.2,.9],[.3,1],[.34,1.1],[.22,1.22],[.16,1.55],[.22,1.72],[.14,1.9],[.17,2.02],[.1,2.14],[0,2.24]]),
     queen: V([[0,0],[.62,0],[.62,.14],[.4,.22],[.3,.4],[.24,1],[.34,1.1],[.3,1.25],[.22,1.35],[.4,1.5],[.44,1.72],[.3,1.82],[.34,1.98],[.24,2.08],[.26,2.22],[.14,2.32],[0,2.4]])
   };
-  var GEO = {}, TYPES = [];
+  var GEO = {}, EDGE = {}, TYPES = [];
   for (var k in PROFILES) {
-    var g = new THREE.LatheGeometry(PROFILES[k], 40); g.center(); g.computeVertexNormals();
-    GEO[k] = g; TYPES.push(k);
+    var g = new THREE.LatheGeometry(PROFILES[k], 14); g.center(); g.computeVertexNormals();  // 로우폴리(각진 면)
+    GEO[k] = g; EDGE[k] = new THREE.EdgesGeometry(g, 16); TYPES.push(k);   // 모서리 선
   }
 
   var THEMES = {
-    dark:  { col: 0xffffff, metal: .05, rough: .85, op: .92, bg: 0x14161b, line: "224,169,58" },
-    light: { col: 0x1b1b1a, metal: .05, rough: .90, op: .48, bg: 0xf6f5f1, line: "169,116,26" }
+    dark:  { col: 0xf3f1ea, metal: .05, rough: .85, op: .58, edge: 0xffffff, edgeOp: .42, bg: 0x14161b, line: "224,169,58" },
+    light: { col: 0x1b1b1a, metal: .05, rough: .90, op: .32, edge: 0x1b1b1a, edgeOp: .40, bg: 0xf6f5f1, line: "169,116,26" }
   };
   function curTheme() {
     return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
-  var mat = new THREE.MeshStandardMaterial({ transparent: true });
+  var mat = new THREE.MeshStandardMaterial({ transparent: true, flatShading: true });
+  var lineMat = new THREE.LineBasicMaterial({ transparent: true });
   var lineCol = "224,169,58";
   function applyTheme() {
     var t = THEMES[curTheme()];
     mat.color.setHex(t.col); mat.metalness = t.metal; mat.roughness = t.rough; mat.opacity = t.op;
+    lineMat.color.setHex(t.edge); lineMat.opacity = t.edgeOp;
     scene.fog.color.setHex(t.bg); lineCol = t.line;
   }
 
@@ -77,7 +79,8 @@
     for (var i = 0; i < n; i++) {
       var t = TYPES[(Math.random() * TYPES.length) | 0];
       var m = new THREE.Mesh(GEO[t], mat);
-      m.scale.setScalar(0.3 + Math.random() * 0.36);
+      m.add(new THREE.LineSegments(EDGE[t], lineMat));   // 모서리 선 오버레이
+      m.scale.setScalar(0.44 + Math.random() * 0.12);     // 크기 편차 축소(규칙적)
       m.position.set((Math.random() * 2 - 1) * halfW, (Math.random() * 2 - 1) * halfH, (Math.random() * 2 - 1) * 2.4);
       m.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 0.6 - 0.3);
       scene.add(m);
