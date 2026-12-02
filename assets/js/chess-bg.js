@@ -52,14 +52,19 @@
   function curTheme() {
     return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
-  var mat = new THREE.MeshStandardMaterial({ transparent: true, flatShading: true });
-  var lineMat = new THREE.LineBasicMaterial({ transparent: true });
+  var curFill = { col: 0xffffff, metal: .05, rough: .85, op: .58 };
+  var curEdge = { col: 0xffffff, op: .42 };
   var lineCol = "224,169,58";
   function applyTheme() {
     var t = THEMES[curTheme()];
-    mat.color.setHex(t.col); mat.metalness = t.metal; mat.roughness = t.rough; mat.opacity = t.op;
-    lineMat.color.setHex(t.edge); lineMat.opacity = t.edgeOp;
+    curFill.col = t.col; curFill.metal = t.metal; curFill.rough = t.rough; curFill.op = t.op;
+    curEdge.col = t.edge; curEdge.op = t.edgeOp;
     scene.fog.color.setHex(t.bg); lineCol = t.line;
+    for (var i = 0; i < pieces.length; i++) {                 // 테마 바뀌면 각 말 material 갱신
+      pieces[i].pmat.color.setHex(curFill.col);
+      pieces[i].pmat.metalness = curFill.metal; pieces[i].pmat.roughness = curFill.rough;
+      pieces[i].pline.color.setHex(curEdge.col);
+    }
   }
 
   var halfH, halfW;
@@ -70,7 +75,7 @@
 
   var pieces = [];
   function build() {
-    pieces.forEach(function (p) { scene.remove(p.mesh); });
+    pieces.forEach(function (p) { scene.remove(p.mesh); if (p.pmat) p.pmat.dispose(); if (p.pline) p.pline.dispose(); });
     pieces.length = 0;
     var area = W * H;
     var divisor = (W < 640 ? 44000 : 23000) * (lowEnd ? 1.8 : 1);
@@ -78,15 +83,20 @@
     var n = Math.max(W < 640 ? 12 : 20, Math.min(cap, Math.round(area / divisor)));
     for (var i = 0; i < n; i++) {
       var t = TYPES[(Math.random() * TYPES.length) | 0];
-      var m = new THREE.Mesh(GEO[t], mat);
-      m.add(new THREE.LineSegments(EDGE[t], lineMat));   // 모서리 선 오버레이
+      // 말마다 개별 material → 가장자리에서 각자 투명도 조절(페이드)
+      var pmat = new THREE.MeshStandardMaterial({ transparent: true, flatShading: true, depthWrite: false });
+      pmat.color.setHex(curFill.col); pmat.metalness = curFill.metal; pmat.roughness = curFill.rough; pmat.opacity = 0;
+      var pline = new THREE.LineBasicMaterial({ transparent: true });
+      pline.color.setHex(curEdge.col); pline.opacity = 0;
+      var m = new THREE.Mesh(GEO[t], pmat);
+      m.add(new THREE.LineSegments(EDGE[t], pline));   // 모서리 선 오버레이
       m.scale.setScalar(0.44 + Math.random() * 0.12);     // 크기 편차 축소(규칙적)
       m.position.set((Math.random() * 2 - 1) * halfW, (Math.random() * 2 - 1) * halfH, (Math.random() * 2 - 1) * 2.4);
       m.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 0.6 - 0.3);
       scene.add(m);
       var sp = reduce ? 0 : 1;
       pieces.push({
-        mesh: m,
+        mesh: m, pmat: pmat, pline: pline, fade: 0,
         vx: (Math.random() - .5) * 0.012 * sp, vy: (Math.random() - .5) * 0.012 * sp,
         sx: (Math.random() - .5) * 0.004 * sp, sy: (Math.random() - .5) * 0.01 * sp,
         ix: 0, iy: 0, isx: 0, isy: 0   // 클릭 임펄스(위치/회전), 감쇠됨
@@ -137,33 +147,43 @@
 
   var running = true;
   function render() {
-    var mg = 0.6;
+    var mg = 1.2, FADE = 3.0;   // mg: 완전히 투명해진 뒤 넘어갈 여유. FADE: 가장자리 페이드 폭(유닛)
     for (var i = 0; i < pieces.length; i++) {
       var p = pieces[i], m = p.mesh;
       m.position.x += p.vx + p.ix; m.position.y += p.vy + p.iy;
       m.rotation.y += p.sy + p.isy; m.rotation.x += p.sx + p.isx;
       p.ix *= 0.88; p.iy *= 0.88; p.isx *= 0.86; p.isy *= 0.86;   // 임펄스 감쇠
+      // 화면 밖으로 완전히 밀려났을 때(이미 투명)만 반대편으로 넘김 → 순간이동이 안 보임
       if (m.position.x > halfW + mg) m.position.x = -halfW - mg;
       if (m.position.x < -halfW - mg) m.position.x = halfW + mg;
       if (m.position.y > halfH + mg) m.position.y = -halfH - mg;
       if (m.position.y < -halfH - mg) m.position.y = halfH + mg;
+      // 가장자리에 가까울수록 투명 → 자연스럽게 사라지고 다시 나타남
+      var fx = (halfW - Math.abs(m.position.x)) / FADE; if (fx > 1) fx = 1; if (fx < 0) fx = 0;
+      var fy = (halfH - Math.abs(m.position.y)) / FADE; if (fy > 1) fy = 1; if (fy < 0) fy = 0;
+      var f = fx < fy ? fx : fy;
+      f = f * f * (3 - 2 * f);   // smoothstep: 끝맺음을 더 부드럽게
+      p.fade = f;
+      p.pmat.opacity = curFill.op * f;
+      p.pline.opacity = curEdge.op * f;
     }
     renderer.render(scene, camera);
 
     lx.clearRect(0, 0, W, H);
     var pts = [];
-    for (var a = 0; a < pieces.length; a++) pts.push(project(pieces[a].mesh));
+    for (var a = 0; a < pieces.length; a++) { var pt = project(pieces[a].mesh); pt.fade = pieces[a].fade; pts.push(pt); }
     for (var b = 0; b < pts.length; b++) for (var c = b + 1; c < pts.length; c++) {
       if (!pts[b].vis || !pts[c].vis) continue;
       var d = Math.hypot(pts[b].x - pts[c].x, pts[b].y - pts[c].y);
-      if (d < 130) { lx.strokeStyle = "rgba(" + lineCol + "," + (1 - d / 130) * 0.14 + ")"; lx.lineWidth = 0.8;
+      var ff = pts[b].fade < pts[c].fade ? pts[b].fade : pts[c].fade;   // 둘 중 더 투명한 쪽에 맞춤
+      if (d < 130 && ff > 0.01) { lx.strokeStyle = "rgba(" + lineCol + "," + (1 - d / 130) * 0.14 * ff + ")"; lx.lineWidth = 0.8;
         lx.beginPath(); lx.moveTo(pts[b].x, pts[b].y); lx.lineTo(pts[c].x, pts[c].y); lx.stroke(); }
     }
     if (mouse.on) {
       for (var e = 0; e < pts.length; e++) {
         if (!pts[e].vis) continue;
         var dd = Math.hypot(pts[e].x - mouse.x, pts[e].y - mouse.y);
-        if (dd < 250) { var al = (1 - dd / 250) * 0.95; lx.strokeStyle = "rgba(" + lineCol + "," + al + ")"; lx.lineWidth = 1.3;
+        if (dd < 250) { var al = (1 - dd / 250) * 0.95 * pts[e].fade; lx.strokeStyle = "rgba(" + lineCol + "," + al + ")"; lx.lineWidth = 1.3;
           lx.beginPath(); lx.moveTo(mouse.x, mouse.y); lx.lineTo(pts[e].x, pts[e].y); lx.stroke(); }
       }
       lx.fillStyle = "rgba(" + lineCol + ",.9)";
