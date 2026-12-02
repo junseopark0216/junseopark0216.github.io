@@ -219,7 +219,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, .cat-link:focus-visi
 .cat-card { position: relative; display: block; }
 .cat-link {
   display: flex; align-items: center; gap: 14px;
-  padding: 13px 20px; background: var(--surface);
+  padding: 13px 20px; background: color-mix(in srgb, var(--surface) 45%, transparent);
+  backdrop-filter: blur(2px);
   border: 1px solid var(--line); border-radius: var(--radius-sm);
   transition: transform .16s cubic-bezier(.2,.8,.25,1), border-color .16s, background .16s, box-shadow .16s;
 }
@@ -338,8 +339,9 @@ a.chip-cat:hover { color: var(--brass-ink); filter: brightness(.96); }
 /* =================================================================
    글 본문
    ================================================================= */
-/* 글 페이지: 본문 영역에 불투명 배경 패널 → 글자 뒤로 체스말 안 비치게(여백엔 계속 보임) */
-.is-post .post { max-width: calc(var(--narrow) + 316px); margin: 20px auto 72px;
+/* 글/챕터 페이지: 본문 영역에 불투명 배경 패널 → 글자 뒤로 체스말 안 비치게(여백엔 계속 보임)
+   .post 는 post.html·chapter.html 의 article 에만 있어 홈엔 영향 없음 */
+.post { max-width: calc(var(--narrow) + 316px); margin: 20px auto 72px;
   background: var(--paper); border-radius: 18px; }
 .post-head { padding: clamp(46px, 8vw, 88px) 24px 30px; }
 .post-crumb { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px;
