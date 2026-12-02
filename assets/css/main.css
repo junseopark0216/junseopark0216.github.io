@@ -338,6 +338,9 @@ a.chip-cat:hover { color: var(--brass-ink); filter: brightness(.96); }
 /* =================================================================
    글 본문
    ================================================================= */
+/* 글 페이지: 본문 영역에 불투명 배경 패널 → 글자 뒤로 체스말 안 비치게(여백엔 계속 보임) */
+.is-post .post { max-width: calc(var(--narrow) + 316px); margin: 20px auto 72px;
+  background: var(--paper); border-radius: 18px; }
 .post-head { padding: clamp(46px, 8vw, 88px) 24px 30px; }
 .post-crumb { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px;
   color: var(--ink-soft); margin-bottom: 18px; }

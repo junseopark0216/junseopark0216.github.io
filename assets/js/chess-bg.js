@@ -47,7 +47,7 @@
 
   var THEMES = {
     dark:  { col: 0xf3f1ea, metal: .05, rough: .85, op: .58, edge: 0xffffff, edgeOp: .42, bg: 0x14161b, line: "224,169,58" },
-    light: { col: 0x1b1b1a, metal: .05, rough: .90, op: .32, edge: 0x1b1b1a, edgeOp: .40, bg: 0xf6f5f1, line: "169,116,26" }
+    light: { col: 0x141414, metal: .05, rough: .90, op: .62, edge: 0x000000, edgeOp: .5, bg: 0xf6f5f1, line: "169,116,26" }
   };
   function curTheme() {
     return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
