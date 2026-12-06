@@ -17,6 +17,32 @@ tags: ["보안뉴스", "클리핑", "daily"]
 
 ## 2026년 12월
 
+### 12/07
+
+- [Chrome, 2027년 3월부터 P-256 인증서 차단 — 특정 HTTPS 인증서를 쓰는 웹사이트를 2027년부터 신뢰하지 않을 예정](https://x.com/The_Cyber_News/status/2129558307862180311)
+
+### 12/06
+
+- [OpenAI·Anthropic, 인터넷 암호의 수학적 약점 발견 확인 — 미공개 AI 모델 테스트 중 연구진이 찾아냈고, 이 발견을 계기로 NSA가 경고 발표](https://x.com/TheHackersNews/status/2129278839159398760)
+
+### 12/05
+
+- [EAGERBEE 백도어, 러시아·벨라루스 기관 수십 곳 공격 — 그동안 알려지지 않았던 52개 명령 스파이 플러그인 HiveMind 발견, 은밀한 데이터 탈취·lateral movement·원격 제어 가능](https://x.com/TheHackersNews/status/2128886763209007398)
+
+### 12/04
+
+- [Linux 커널 Netfilter 결함 — CVE-2026-139281(CVSS 9.1): 21년 된 conntrack 결함으로 조작된 IPv6 패킷을 보내 원격에서 방화벽 우회, 인증·사용자 상호작용 불필요, Debian stable은 미패치](https://x.com/TheHackersNews/status/2128556910370771006)
+
+### 12/03
+
+- [이란 연계 해커, 미국·영국 수도·에너지 시스템 공격 확대 — 단순 defacement에서 산업제어시스템(ICS) 조작으로 수위를 높였고 공격에 AI도 활용](https://x.com/TheHackersNews/status/2128366679076057593)
+
+### 12/02
+
+- [Docker Sandboxes 결함 — 악성 AI agent kit 업데이트로 새 승인 프롬프트 없이 개발자의 OpenAI·Anthropic·GitHub API 키 탈취 가능, v0.55.0에서 수정](https://x.com/TheHackersNews/status/2127791937038242176)
+- [Linux 커널 USB2Shell — CVE-2026-98232: 악성 USB 장치로 패치 안 된 Linux에서 root 획득, 화면 잠금 상태에서도 로그인·클릭·드라이브 마운트 불필요, 공개 USB 포트(결제 단말기·셀프 키오스크·EV 충전기)가 위험 시나리오로 지목됨(실제 침해 사례는 없음)](https://x.com/TheHackersNews/status/2127792523687137386)
+- [Django4Shell — CVE-2026-124827(CVSS 9.0): GeoDjango 폼 입력으로 임의 파일 쓰기·RCE 가능, Django 보안 패치가 두 번 실패한 뒤 나온 신규 critical 결함](https://x.com/TheHackersNews/status/2128120317352563071)
+
 ### 12/01
 
 - [OpenAI Codex용 Daybreak 플러그인 공개 — 코드 스캔·복잡한 취약점 조사·수정안 검토를 한곳에서, 기존 보안 도구 결과를 Codex로 가져와 영향도 순위화·근거 확인, 패치는 Daybreak가 준비하고 merge·배포는 엔지니어가 결정, Daybreak Defense Factory를 개발 워크플로에 통합](https://x.com/The_Cyber_News/status/2127402872883347637)
