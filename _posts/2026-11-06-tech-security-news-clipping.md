@@ -17,6 +17,11 @@ tags: ["보안뉴스", "클리핑", "daily"]
 
 ## 2026년 12월
 
+### 12/08
+
+- [Microsoft Active Directory 권한 상승 취약점 PoC 공개 — CVE-2026-118148(CVSS 8.8, Critical): AD Domain Services의 권한 확인(authorization check) 결함으로 SYSTEM 권한 획득 가능, 11/10 11월 Patch Tuesday에서 수정](https://x.com/The_Cyber_News/status/2130049208325439780)
+- [Telegram 음성 메시지 원클릭 해킹 결함 — 조작된 음성 메시지의 재생 버튼만 눌러도 공격자 코드 실행, 추가 다운로드·링크 불필요, 수정 전 iOS·Android·데스크톱 전 빌드 영향, macOS 데모에서 계산기 실행 시연, 채팅·파일·토큰 등 Telegram 프로세스가 접근 가능한 데이터 탈취 가능](https://x.com/The_Cyber_News/status/2129929810482966963)
+
 ### 12/07
 
 - [Chrome, 2027년 3월부터 P-256 인증서 차단 — 특정 HTTPS 인증서를 쓰는 웹사이트를 2027년부터 신뢰하지 않을 예정](https://x.com/The_Cyber_News/status/2129558307862180311)
