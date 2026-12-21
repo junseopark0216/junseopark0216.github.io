@@ -4,11 +4,12 @@ date: 2026-12-21 23:27:04 +0900
 category: tech
 group: doc
 tags: ["BenEater", "8bit", "555", "Hardware"]
+math: true
 ---
 
 ## **0. 들어가며**
 
-https://www.youtube.com/watch?v=kRlSFm519Bo 영상을 통해 학습을 진행하려 했으나, 영상에서 다루는 내용들이 기본적인 회로에 대한 사전 지식이 없다면 이해하기가 어려웠다. 그래서 영상을 한번 훑어보고, 영상을 이해하기 위한 개념들을 따로 추려 학습하고 본문에 정리하였다. 
+[Ben Eater - Astable 555 timer - 8-bit computer clock - part 1](https://www.youtube.com/watch?v=kRlSFm519Bo) 영상을 통해 학습을 진행하려 했으나, 영상에서 다루는 내용들이 기본적인 회로에 대한 사전 지식이 없다면 이해하기가 어려웠다. 그래서 영상을 한번 훑어보고, 영상을 이해하기 위한 개념들을 따로 추려 학습하고 본문에 정리하였다. 
 
 ---
 
@@ -80,7 +81,7 @@ $$
 
 ![image.png]({{ site.baseurl }}/assets/img/posts/ben-eater-555-clock-basics/02.png)
 
-(이미지 출처: https://namu.wiki/w/%EC%A0%80%ED%95%AD%EA%B8%B0)
+(이미지 출처: <https://namu.wiki/w/%EC%A0%80%ED%95%AD%EA%B8%B0>)
 
 ### 3-2. 가변저항(포텐셔미터, 팟)
 
@@ -88,7 +89,7 @@ $$
 
 ![image.png]({{ site.baseurl }}/assets/img/posts/ben-eater-555-clock-basics/03.png)
 
-(이미지 출처: https://www.devicemart.co.kr/goods/view?no=1385277)
+(이미지 출처: <https://www.devicemart.co.kr/goods/view?no=1385277>)
 
 ### 3-3. LED와 전류제한 저항 계산
 
@@ -98,7 +99,7 @@ LED는 켜지면 전류와 상관없이 양단 전압을 약 2V(순방향 전압
 
 ![image.png]({{ site.baseurl }}/assets/img/posts/ben-eater-555-clock-basics/04.png)
 
-(이미지 출처: https://pacoel.com/goods/view?no=2560)
+(이미지 출처: <https://pacoel.com/goods/view?no=2560>)
 
 ---
 
@@ -110,7 +111,7 @@ LED는 켜지면 전류와 상관없이 양단 전압을 약 2V(순방향 전압
 
 ![image.png]({{ site.baseurl }}/assets/img/posts/ben-eater-555-clock-basics/05.png)
 
-(이미지 출처: https://enfj-electronics.tistory.com/19)
+(이미지 출처: <https://enfj-electronics.tistory.com/19>)
 
 - 통이 비어 있으면 커패시터 양단 전압 = 0V
 - 통이 찰 수록 양단 전압이 올라간다
@@ -181,7 +182,7 @@ $$
 | 전해 커패시터 (원통형) | 용량이 큼 (1µF 이상) | **극성 있음**. 몸통에 띠가 있는 쪽(짧은 다리)이 −. 거꾸로 꽂으면 망가질 수 있음 |
 | 세라믹 커패시터 (작은 원판) | 용량이 작음 (pF~µF) | 극성 없음. 숫자 코드로 표기 |
 
-(이미지 출처: https://m.vctec.co.kr/product/4700uf-%EC%A0%84%ED%95%B4-%EC%BA%90%ED%8C%A8%EC%8B%9C%ED%84%B0-35v-4700uf-electrolytic-capacitor-35v/7526/  https://www.digikey.kr/ko/products/detail/vishay-cera-mite/564R60GAD10/2824978)
+(이미지 출처: <https://m.vctec.co.kr/product/4700uf-%EC%A0%84%ED%95%B4-%EC%BA%90%ED%8C%A8%EC%8B%9C%ED%84%B0-35v-4700uf-electrolytic-capacitor-35v/7526/>  <https://www.digikey.kr/ko/products/detail/vishay-cera-mite/564R60GAD10/2824978>)
 
 ### 4-7. 바이패스(디커플링) 커패시터
 
