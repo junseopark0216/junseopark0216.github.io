@@ -17,6 +17,72 @@ tags: ["보안뉴스", "클리핑", "daily"]
 
 ## 2026년 12월
 
+### 12/22
+
+- [iPhone 0-day 표적 공격 악용 가능성 — CVE-2026-145459: MobileBackup이 조작된 SQLite DB를 처리할 때 임의 코드 실행, iOS 27.3 이전 버전 사용자를 노린 정교한 공격 보고, 12/21 iOS·iPadOS 27.3.1에서 수정(총 3건)](https://x.com/The_Cyber_News/status/2135229615870492808)
+- [Ivanti 클라우드 ITSM 전면 중단 — 탈취된 연동 자격 증명으로 일부 고객 Microsoft 365 접근, ARTEX 등 AI 자동화 도구 사용, 12/17 첫 의심 활동·12/21 서비스 중단, 0-day 정황은 없음](https://x.com/The_Cyber_News/status/2135205965838635208)
+- [OpenWrt 13년 된 결함 패치 — uhttpd 결함(CVSS 9.8): 라우터 웹 관리 페이지에 접근 가능하면 로그인 없이 root 권한 명령 실행, 기본 방화벽은 인터넷에서의 접근 차단, 25.12.7에서 수정](https://x.com/TheHackersNews/status/2135297438521106546)
+
+### 12/21
+
+- [Google Gemini 대화 제목 노출 — 웹 앱 알림 채널이 공개로 분류되어 로그인 없이 다른 사용자의 비공개 대화 제목 열람 가능, 프롬프트·답변 본문은 노출되지 않음, 11/19 수정·12/19 공개](https://x.com/The_Cyber_News/status/2134945603389956155)
+
+### 12/20
+
+- [Wireshark 5.0.1 보안 결함 17건 패치 — CVE-2026-152831: Export Objects 미리보기에서 코드 실행 가능, CVE-2026-153957: Windows에서 NTLM 인증 정보 노출 가능, 4.6.x는 4.6.11에서 수정](https://cybersecuritynews.com/wireshark-5-0-1-addresses-17-vulnerabilities/)
+
+### 12/19
+
+- [Linux 커널 TCP 결함 새 트리거 공개 — CVE-2026-98432(CVSS 9.8): IPv4 TCP 연결 설정 중 race로 UAF, Google Project Zero가 MPTCP 없이 일반 TCP 연결 하나로 재현(타이밍을 넓힌 수정 커널에서 실험), 커널 4.4부터 영향, 10월 패치 배포](https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html)
+
+### 12/18
+
+- [VMware 취약점 13건 패치 — CVE-2026-149556·149557·149558(각 CVSS 9.3): 게스트 관리자 권한으로 VM을 탈출해 호스트에서 코드 실행, 149556은 ESX·Workstation·Fusion, 나머지 둘은 Workstation·Fusion 영향, 12/17 VMSA-2026-0012 공개](https://x.com/The_Cyber_News/status/2133839951800459491)
+- [1Password 침해 경위 공개 — LinkedIn 가짜 면접의 코딩 과제로 개발자 개인 PC 감염, 이후 회사 기기로 이동해 GitHub 토큰 탈취, 미국 환경 일부 고객의 이름·이메일·계정 정보 유출, 볼트 접근 증거는 없음, 12/17 조사 결과 발표](https://x.com/The_Cyber_News/status/2133786095217479858)
+- [Acronis Backup 플러그인(cPanel·WHM) 결함 2건 악용 중 — CVE-2026-152070·152079(각 CVSS 8.8): Linux 서버 로컬 권한 상승, 1.9.3 HF5(빌드 1.9.3.1039)에서 수정, 석 달 사이 악용된 결함 총 4건](https://x.com/TheHackersNews/status/2133808227313914006)
+
+### 12/17
+
+- [Cisco ASA·FTD VPN 결함 악용 중 — CVE-2026-131524(CVSS 10.0): VPN 웹 서버 결함으로 인증 없이 root 권한 RCE, 수정 버전은 9/16 배포됐으나 CVE는 12월에 공개, 11월 악용 인지, 우회책 없음, CISA KEV 등재(조치 기한 12/19)](https://x.com/The_Cyber_News/status/2133425649469800744)
+- [PHP 전체 지원 버전 긴급 보안 업데이트 예고 — 최고 등급 Critical(기본값이 아닌 설정·드문 구성에서 성립), 12/17 8.2.37·8.3.38·8.4.29·8.5.14·8.6.1 배포로 15건 수정](https://x.com/The_Cyber_News/status/2133403411999866965)
+- [Booking.com 신분증 정보 노출 가능성 — 외부 본인 확인 업체 침해로 신분증 개인정보·제출 이미지·확인 결과 접근 가능성, 자체 시스템 영향 없음, 피해 규모 미공개](https://x.com/The_Cyber_News/status/2133564652378566780)
+
+### 12/16
+
+- [Oracle Database "Oracle24Shell" — CVE-2026-127507(CVSS 9.8): XML DB의 HTTP 인증 헤더 처리 중 메모리 범위 밖 쓰기로 로그인 없이 OS 명령 실행, 19c·21c·23ai 영향, 12/15 패치, 알려진 악용 없음](https://x.com/TheHackersNews/status/2133087693991280842)
+- [RandReaper UEFI 와이퍼 — 이란 연계 추정 해커가 이스라엘 방산 관련 기업 공격, Rust로 작성, OS 로드 전에 디스크 전체를 무작위 데이터로 덮어써 시스템 사용 불능화](https://x.com/TheHackersNews/status/2133098700943872408)
+
+### 12/15
+
+- [Apple iOS 27.3 보안 결함 100건 이상 패치 — CVE-2026-132409: 커널 UAF로 앱이 root 권한 획득 가능, Trail of Bits의 Paweł Płatek 제보, 12/14 배포](https://x.com/The_Cyber_News/status/2132748173814972791)
+- [Microsoft 365 SoftSeal 결함 악용 피싱 — GitHub·Cisco 등 101개 브랜드의 실제 주소로 위장해 이메일 인증 통과, 10월부터 약 두 달간 5만 건 이상 확인, 1,000만 명 이상 도달 추정(Guardio Labs)](https://x.com/The_Cyber_News/status/2132682718823481799)
+
+### 12/14
+
+- [Vite 결함으로 개발 서버 백도어 설치 — CVE-2026-140097(CVSS 9.1): Claude Code·Codex·Gemini CLI 자격 증명과 .env·AWS·K8s 설정 탈취, SSH 키 설치, 20개국 48개 호스트 감염 확인](https://x.com/TheHackersNews/status/2132392650523267392)
+
+### 12/13
+
+- [Microsoft 365 데스크톱 앱 로그인 장애 — 12/12 Word·Excel 등에서 로그아웃 후 로그인 페이지가 열리지 않는 오류 반복, 장애 번호 OP1589375, 복구 완료](https://x.com/The_Cyber_News/status/2131989442542133689)
+
+### 12/12
+
+- [GitHub 내부 저장소 약 4,300개 유출 확인 — 5월 악성 Nx Console(VS Code 확장)로 직원 토큰 탈취, 기존 발표 약 3,800개에서 증가, 일부에 고객 이름·업무 연락처 포함, 고객 저장소 접근 증거 없음, 12/10 발표](https://x.com/The_Cyber_News/status/2131420700456239283)
+- [Vite RCE 악용 중 — CVE-2026-140097(CVSS 9.1): 네트워크에 노출된 개발 서버에서 인증 없이 RCE, 700개 이상 IP에서 AI API 키·클라우드 자격 증명·GitHub 토큰 노림, 12/11 CISA KEV 등재(조치 기한 12/14)](https://x.com/TheHackersNews/status/2131649657474552210)
+
+### 12/11
+
+- [Microsoft IIS 긴급 패치 — CVE-2026-105519(CVSS 8.1): 경로 처리 결함으로 인증 없이 접근 제한 우회, 구성에 따라 RCE, 실제 악용 확인, 12/10 배포, 별개 결함인 NemesIIS 피해 서버는 3,000대 이상](https://x.com/The_Cyber_News/status/2131212466092998667)
+
+### 12/10
+
+- [Ivanti ITSM 공격 시도 포착 — CVE-2026-126124(CVSS 10.0, 역직렬화 RCE) 패치 하루 만에 허니팟에서 인증 없는 RCE 시도 탐지, 실제로 노린 CVE는 미확인](https://x.com/TheHackersNews/status/2130916015441870895)
+
+### 12/09
+
+- [NemesIIS 악용 시작 — CVE-2026-142748: 패치 하루 만에 watchTowr·Defused가 공격 시도 관측(이 시점에는 침해 확인 전)](https://x.com/The_Cyber_News/status/2130641111312175538)
+- [Microsoft IIS "NemesIIS" 패치 — CVE-2026-142748(CVSS 9.8): ASP.NET 런타임 컴파일 결함, 기본 설정에서 HTTP 요청 하나로 인증 없이 RCE, 12/8 패치](https://x.com/The_Cyber_News/status/2130499934243942500)
+
 ### 12/08
 
 - [Microsoft Active Directory 권한 상승 취약점 PoC 공개 — CVE-2026-118148(CVSS 8.8, Critical): AD Domain Services의 권한 확인(authorization check) 결함으로 SYSTEM 권한 획득 가능, 11/10 11월 Patch Tuesday에서 수정](https://x.com/The_Cyber_News/status/2130049208325439780)
