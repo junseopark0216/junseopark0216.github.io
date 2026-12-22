@@ -29,11 +29,11 @@ tags: ["보안뉴스", "클리핑", "daily"]
 
 ### 12/20
 
-- [Wireshark 5.0.1 보안 결함 17건 패치 — CVE-2026-152831: Export Objects 미리보기에서 코드 실행 가능, CVE-2026-153957: Windows에서 NTLM 인증 정보 노출 가능, 4.6.x는 4.6.11에서 수정](https://cybersecuritynews.com/wireshark-5-0-1-addresses-17-vulnerabilities/)
+- [Tenable Security Center 결함 패치 — CVE-2026-131888(CVSS 9.9): 취약점 분석 필터의 SQL 인젝션으로 낮은 권한 계정이 다른 조직 데이터·호스트 파일 열람 가능, CVE-2026-131889(CVSS 9.1): 관리자 권한 계정의 OS 명령 실행, 6.10.0에서 수정](https://x.com/TheHackerWire/status/2134653800350629940)
 
 ### 12/19
 
-- [Linux 커널 TCP 결함 새 트리거 공개 — CVE-2026-98432(CVSS 9.8): IPv4 TCP 연결 설정 중 race로 UAF, Google Project Zero가 MPTCP 없이 일반 TCP 연결 하나로 재현(타이밍을 넓힌 수정 커널에서 실험), 커널 4.4부터 영향, 10월 패치 배포](https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html)
+- [Chrome FileAPI UAF 패치 — CVE-2026-155242(CVSS 9.6): 조작된 HTML 페이지로 샌드박스 밖에서 임의 코드 실행 가능, 159.0.8154.112에서 수정](https://x.com/TheHackerWire/status/2134291412317327466)
 
 ### 12/18
 
