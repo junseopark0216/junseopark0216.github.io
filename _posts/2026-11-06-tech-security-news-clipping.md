@@ -17,6 +17,11 @@ tags: ["보안뉴스", "클리핑", "daily"]
 
 ## 2026년 12월
 
+### 12/24
+
+- [QuickFetch 카드 스키밍 공급망 공격 — DigiCert 장바구니에서 카드 정보 탈취 코드 발견(12/22): 외부 번역 서비스 OneLink의 설정 파일을 변조, WebRTC로 스키머를 내려받아 CSP connect-src 우회, Gap·Lowe's·Barnes & Noble도 표적, 실제 카드 유출 규모는 미확인](https://x.com/The_Cyber_News/status/2135835336643104879)
+- [Proxmox VE SDN 결함 패치 — CVE-2026-158251(CVSS 9.1): 서브넷 ID 검증 불일치로 SDN 관리자(PVESDNAdmin) 권한 계정이 노드에서 root 권한 명령 실행, libpve-network-api-perl 1.6.16에서 수정, 12/21 제조사 공지](https://x.com/TheHackerWire/status/2135805135741661453)
+
 ### 12/23
 
 - [W3C 내부망 침해 — GHSA-h42g-x9f9-rgvr(CVSS 9.8, CVE 미할당): 공개 HTML 검사기(Nu HTML Checker) 결함으로 인증 없이 명령 실행, 32시간 동안 내부 시스템을 이동하며 비밀번호 해시 탈취, 전체 계정 비밀번호 초기화, 웹 표준 문서 변조 없음, 26.12.22에서 수정, 12/21 공개](https://x.com/TheHackersNews/status/2135431097999876389)
