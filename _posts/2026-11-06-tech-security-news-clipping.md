@@ -17,6 +17,11 @@ tags: ["보안뉴스", "클리핑", "daily"]
 
 ## 2026년 12월
 
+### 12/23
+
+- [W3C 내부망 침해 — GHSA-h42g-x9f9-rgvr(CVSS 9.8, CVE 미할당): 공개 HTML 검사기(Nu HTML Checker) 결함으로 인증 없이 명령 실행, 32시간 동안 내부 시스템을 이동하며 비밀번호 해시 탈취, 전체 계정 비밀번호 초기화, 웹 표준 문서 변조 없음, 26.12.22에서 수정, 12/21 공개](https://x.com/TheHackersNews/status/2135431097999876389)
+- [Linux 커널 CVE 하루 548건 공개 — CVE-2026-146388: 14년 된 TUN 드라이버 결함(해제된 메모리 참조)으로 일반 로컬 사용자가 커널 메모리 임의 주소 읽기 가능(user·network namespace 생성 권한 필요), 6.1.196·6.6.166·6.12.123·6.18.69·7.3.10에서 수정, Debian 12·13은 12/23 기준 미패치, 알려진 악용 없음](https://x.com/TheHackersNews/status/2135712155337097526)
+
 ### 12/22
 
 - [iPhone 0-day 표적 공격 악용 가능성 — CVE-2026-145459: MobileBackup이 조작된 SQLite DB를 처리할 때 임의 코드 실행, iOS 27.3 이전 버전 사용자를 노린 정교한 공격 보고, 12/21 iOS·iPadOS 27.3.1에서 수정(총 3건)](https://x.com/The_Cyber_News/status/2135229615870492808)
